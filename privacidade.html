@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CifraTube Ultra — Cifras Sincronizadas & Visor Karaokê no YouTube</title>
+  <meta name="description" content="Acompanhe cifras e letras sincronizadas diretamente sobre o player do YouTube com Visor estilo Karaokê, modo 2 colunas e dicionário instantâneo de acordes." />
+  <style>
+    :root {
+      --bg: #070d17;
+      --card: #0f172a;
+      --border: rgba(56, 189, 248, 0.22);
+      --cyan: #00e5ff;
+      --amber: #ff9f1c;
+      --green: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #0f253c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .badge-ultra {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #04101d;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--cyan); }
+    .hero {
+      text-align: center;
+      padding: 56px 12px 44px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #04101d;
+      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.25);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .trial-note {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .plans {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .plan-card.pro {
+      border-color: var(--amber);
+      box-shadow: 0 12px 32px rgba(255, 159, 28, 0.12);
+    }
+    .plan-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .plan-tag.free { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .plan-tag.pro { background: rgba(255, 159, 28, 0.18); color: var(--amber); }
+    .plan-card ul {
+      list-style: none;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .plan-card li { margin-bottom: 8px; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    .disclaimer {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span>🎸 CifraTube</span>
+        <span class="badge-ultra">Ultra</span>
+      </div>
+      <nav>
+        <a href="#recursos">Recursos</a>
+        <a href="#planos">Planos</a>
+        <a href="privacidade.html">Política de Privacidade</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Toque e cante no YouTube sem trocar de aba</h1>
+      <p>
+        Painel flutuante inteligente e <strong>Visor estilo Karaokê</strong> sobre o vídeo, exibindo acordes posicionados acima da letra em tempo real, dicionário visual para violão e teclado e modo de 2 colunas sem rolagem.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">
+          🧩 Instalar no Google Chrome
+        </a>
+        <a class="btn btn-secondary" href="privacidade.html">
+          🔒 Política de Privacidade
+        </a>
+      </div>
+      <div class="trial-note">
+        🎁 Teste gratuito de 5 minutos todos os dias — sem cadastro e sem cartão!
+      </div>
+    </section>
+
+    <section id="recursos" class="grid">
+      <div class="card">
+        <h3>🎤 Visor Estilo Karaokê</h3>
+        <p>Exibe o verso atual com acordes acima das sílabas, prévia do próximo trecho, barra visual de ritmo e controles rápidos de voltar (-10s / -20s), play/pause e tela cheia.</p>
+      </div>
+      <div class="card">
+        <h3>🎯 Sincronização Flexível (CC ou Sequência)</h3>
+        <p>Ative a sincronia automática pela legenda CC do vídeo quando a letra for idêntica ou alterne com um clique para o modo Sequência/Rolagem em vídeos sem CC.</p>
+      </div>
+      <div class="card">
+        <h3>📖 Modo 2 Colunas (Página Inteira)</h3>
+        <p>Visualize a cifra completa lado a lado em duas colunas para tocar músicas inteiras sem precisar de rolagem durante a execução.</p>
+      </div>
+      <div class="card">
+        <h3>🎸🎹 Dicionário Instantâneo de Acordes</h3>
+        <p>Passe o mouse sobre qualquer acorde no painel ou no Visor Karaokê para ver na hora o diagrama de casas no violão e as teclas no teclado.</p>
+      </div>
+      <div class="card">
+        <h3>⏱️ Ajuste Fino & Marcador de Início</h3>
+        <p>Marque o segundo exato em que a música começa ("Começa aqui"), ajuste atrasos/adiantamentos (-0.5s / +0.5s) e salve automaticamente para cada vídeo.</p>
+      </div>
+      <div class="card">
+        <h3>📋 Pesquisa Aberta ou Cifra Própria</h3>
+        <p>Pesquise cifras no Google para escolher a página pública de sua preferência ou cole suas próprias cifras editadas diretamente no painel.</p>
+      </div>
+    </section>
+
+    <section id="planos" class="plans">
+      <div class="plan-card">
+        <span class="plan-tag free">PLANO GRATUITO</span>
+        <h3>5 Minutos por Dia — Sem Cadastro</h3>
+        <ul>
+          <li>✅ 5 minutos diários renovados automaticamente</li>
+          <li>✅ Cronômetro pausa ao fechar o painel</li>
+          <li>✅ Visor Karaokê, Sincronia CC/Sequência e 2 Colunas</li>
+          <li>✅ Dicionário de acordes (violão e teclado)</li>
+          <li>✅ Tema Cyber Neon</li>
+        </ul>
+      </div>
+
+      <div class="plan-card pro">
+        <span class="plan-tag pro">CIFRATUBE PRO 👑</span>
+        <h3>Acesso Ilimitado para Músicos</h3>
+        <ul>
+          <li>⭐ Uso diário ilimitado sem interrupções</li>
+          <li>⭐ Transposição de tom instantânea (-½ / +½)</li>
+          <li>⭐ Redimensionamento livre e fonte gigante no Visor Karaokê</li>
+          <li>⭐ 8 temas visuais exclusivos (Transparente, Ouro & Palco, Preto OLED e mais)</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        <strong>Desenvolvido por Empresa Enoque Leite</strong> •
+        <a href="privacidade.html">Política de Privacidade</a>
+      </p>
+      <p class="disclaimer">
+        O CifraTube Ultra é uma ferramenta independente de produtividade musical e não possui vínculo, afiliação ou endosso do YouTube, Google ou portais de cifras de terceiros.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
