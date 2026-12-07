@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CifraTube Ultra — Cifras Sincronizadas & Visor Karaokê no YouTube</title>
-  <meta name="description" content="Acompanhe cifras e letras sincronizadas diretamente sobre o player do YouTube com Visor estilo Karaokê, modo 2 colunas e dicionário instantâneo de acordes." />
+  <title>Política de Privacidade — CifraTube Ultra</title>
+  <meta name="description" content="Política de Privacidade oficial da extensão CifraTube Ultra, desenvolvida por Empresa Enoque Leite." />
   <style>
     :root {
       --bg: #070d17;
@@ -12,273 +12,165 @@
       --border: rgba(56, 189, 248, 0.22);
       --cyan: #00e5ff;
       --amber: #ff9f1c;
-      --green: #10b981;
-      --text: #f1f5f9;
+      --text: #e2e8f0;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #0f253c 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #0c1f35 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.72;
+      padding: 32px 18px 64px;
       min-height: 100vh;
     }
-    .container {
-      max-width: 1040px;
+    .wrap {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 28px 20px 60px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    header {
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      padding-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 1.35rem;
+      gap: 10px;
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: #ffffff;
     }
-    .badge-ultra {
-      background: linear-gradient(135deg, var(--cyan), #38bdf8);
-      color: #04101d;
+    .badge {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      color: var(--cyan);
       font-size: 0.72rem;
-      font-weight: 900;
-      padding: 3px 9px;
+      font-weight: 800;
+      padding: 2px 9px;
       border-radius: 999px;
       text-transform: uppercase;
     }
-    nav a {
+    .lang-note {
       color: var(--muted);
-      text-decoration: none;
-      margin-left: 18px;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      transition: color 0.2s;
     }
-    nav a:hover { color: var(--cyan); }
-    .hero {
-      text-align: center;
-      padding: 56px 12px 44px;
+    h1 {
+      font-size: 1.85rem;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 18px;
-      background: linear-gradient(90deg, #ffffff, var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 28px;
+    .updated {
       color: var(--muted);
-      font-size: 1.1rem;
-    }
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #04101d;
-      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.25);
-    }
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .trial-note {
-      margin-top: 16px;
       font-size: 0.88rem;
-      color: var(--green);
-      font-weight: 600;
+      margin-bottom: 24px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
+    h2 {
+      font-size: 1.15rem;
+      color: var(--cyan);
+      margin-top: 28px;
+      margin-bottom: 10px;
     }
-    .card {
-      background: var(--card);
+    p, li {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+    }
+    ul {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+    code {
+      background: rgba(7, 13, 23, 0.9);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 0.88rem;
     }
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 8px;
-      color: #fff;
+    .highlight-box {
+      background: rgba(0, 229, 255, 0.07);
+      border-left: 3px solid var(--cyan);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 18px 0;
     }
-    .card p {
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .plans {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .plan-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-    }
-    .plan-card.pro {
-      border-color: var(--amber);
-      box-shadow: 0 12px 32px rgba(255, 159, 28, 0.12);
-    }
-    .plan-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .plan-tag.free { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-    .plan-tag.pro { background: rgba(255, 159, 28, 0.18); color: var(--amber); }
-    .plan-card ul {
-      list-style: none;
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-    .plan-card li { margin-bottom: 8px; }
     footer {
-      margin-top: 56px;
-      padding-top: 24px;
+      margin-top: 36px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-      text-align: center;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.86rem;
-    }
-    footer a { color: var(--cyan); text-decoration: none; }
-    .disclaimer {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: #64748b;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="wrap">
+    <div class="top-bar">
       <div class="brand">
-        <span>🎸 CifraTube</span>
-        <span class="badge-ultra">Ultra</span>
+        <span>🎸 CifraTube Ultra</span>
+        <span class="badge">Privacidade & Dados</span>
       </div>
-      <nav>
-        <a href="#recursos">Recursos</a>
-        <a href="#planos">Planos</a>
-        <a href="privacidade.html">Política de Privacidade</a>
-      </nav>
-    </header>
+      <span class="lang-note">LGPD • GDPR • Chrome Web Store</span>
+    </div>
 
-    <section class="hero">
-      <h1>Toque e cante no YouTube sem trocar de aba</h1>
-      <p>
-        Painel flutuante inteligente e <strong>Visor estilo Karaokê</strong> sobre o vídeo, exibindo acordes posicionados acima da letra em tempo real, dicionário visual para violão e teclado e modo de 2 colunas sem rolagem.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener noreferrer">
-          🧩 Instalar no Google Chrome
-        </a>
-        <a class="btn btn-secondary" href="privacidade.html">
-          🔒 Política de Privacidade
-        </a>
-      </div>
-      <div class="trial-note">
-        🎁 Teste gratuito de 5 minutos todos os dias — sem cadastro e sem cartão!
-      </div>
-    </section>
+    <h1>Política de Privacidade</h1>
+    <p class="updated">Última atualização: 07 de dezembro de 2026 • Desenvolvedor / Controlador: Empresa Enoque Leite</p>
 
-    <section id="recursos" class="grid">
-      <div class="card">
-        <h3>🎤 Visor Estilo Karaokê</h3>
-        <p>Exibe o verso atual com acordes acima das sílabas, prévia do próximo trecho, barra visual de ritmo e controles rápidos de voltar (-10s / -20s), play/pause e tela cheia.</p>
-      </div>
-      <div class="card">
-        <h3>🎯 Sincronização Flexível (CC ou Sequência)</h3>
-        <p>Ative a sincronia automática pela legenda CC do vídeo quando a letra for idêntica ou alterne com um clique para o modo Sequência/Rolagem em vídeos sem CC.</p>
-      </div>
-      <div class="card">
-        <h3>📖 Modo 2 Colunas (Página Inteira)</h3>
-        <p>Visualize a cifra completa lado a lado em duas colunas para tocar músicas inteiras sem precisar de rolagem durante a execução.</p>
-      </div>
-      <div class="card">
-        <h3>🎸🎹 Dicionário Instantâneo de Acordes</h3>
-        <p>Passe o mouse sobre qualquer acorde no painel ou no Visor Karaokê para ver na hora o diagrama de casas no violão e as teclas no teclado.</p>
-      </div>
-      <div class="card">
-        <h3>⏱️ Ajuste Fino & Marcador de Início</h3>
-        <p>Marque o segundo exato em que a música começa ("Começa aqui"), ajuste atrasos/adiantamentos (-0.5s / +0.5s) e salve automaticamente para cada vídeo.</p>
-      </div>
-      <div class="card">
-        <h3>📋 Pesquisa Aberta ou Cifra Própria</h3>
-        <p>Pesquise cifras no Google para escolher a página pública de sua preferência ou cole suas próprias cifras editadas diretamente no painel.</p>
-      </div>
-    </section>
+    <div class="highlight-box">
+      <strong>Compromisso de Privacidade:</strong> O <strong>CifraTube Ultra</strong> opera prioritariamente de forma local no seu navegador. Não vendemos dados pessoais, não exibimos anúncios de terceiros e não rastreamos seu histórico geral de navegação fora das funcionalidades acionadas por você.
+    </div>
 
-    <section id="planos" class="plans">
-      <div class="plan-card">
-        <span class="plan-tag free">PLANO GRATUITO</span>
-        <h3>5 Minutos por Dia — Sem Cadastro</h3>
-        <ul>
-          <li>✅ 5 minutos diários renovados automaticamente</li>
-          <li>✅ Cronômetro pausa ao fechar o painel</li>
-          <li>✅ Visor Karaokê, Sincronia CC/Sequência e 2 Colunas</li>
-          <li>✅ Dicionário de acordes (violão e teclado)</li>
-          <li>✅ Tema Cyber Neon</li>
-        </ul>
-      </div>
+    <h2>1. Quais Dados São Coletados e Armazenados</h2>
+    <p>Para entregar a sincronização de cifras e o gerenciamento de assinatura, tratamos apenas os dados estritamente necessários:</p>
+    <ul>
+      <li><strong>Armazenamento Local no Navegador (<code>chrome.storage.local</code>):</strong> Preferências de aparência (tema escolhido, tamanho de fonte, posição e dimensões do painel e do Visor Karaokê), cifras coladas ou carregadas pelo usuário, pontos de sincronização salvos por ID de vídeo do YouTube (<code>ct_v37_*</code>) e o contador diário do uso gratuito de 5 minutos. Esses registros permanecem exclusivamente no dispositivo do usuário.</li>
+      <li><strong>Dados de Autenticação PRO (Opcional):</strong> O uso gratuito diário não exige cadastro. Caso o usuário assine o <strong>CifraTube PRO</strong>, solicitamos o endereço de <strong>e-mail</strong> vinculado à assinatura para validar a licença ativa e liberar os recursos ilimitados.</li>
+      <li><strong>Dados Financeiros e Pagamento:</strong> Os pagamentos são processados exclusivamente pela plataforma <strong>Stripe</strong>. A extensão não coleta, processa nem armazena números de cartão de crédito, CVV ou dados bancários.</li>
+    </ul>
 
-      <div class="plan-card pro">
-        <span class="plan-tag pro">CIFRATUBE PRO 👑</span>
-        <h3>Acesso Ilimitado para Músicos</h3>
-        <ul>
-          <li>⭐ Uso diário ilimitado sem interrupções</li>
-          <li>⭐ Transposição de tom instantânea (-½ / +½)</li>
-          <li>⭐ Redimensionamento livre e fonte gigante no Visor Karaokê</li>
-          <li>⭐ 8 temas visuais exclusivos (Transparente, Ouro & Palco, Preto OLED e mais)</li>
-        </ul>
-      </div>
-    </section>
+    <h2>2. Uso das Permissões da Extensão</h2>
+    <p>Cada permissão declarada no manifesto da extensão possui finalidade técnica específica:</p>
+    <ul>
+      <li><code>storage</code>: Persistir localmente configurações visuais, âncoras de tempo salvas por vídeo, status de assinatura PRO e o saldo diário gratuito.</li>
+      <li><code>webNavigation</code>: Detectar trocas dinâmicas de vídeo no YouTube (navegação SPA) para atualizar o título de pesquisa e carregar as marcações salvas daquele vídeo, além de identificar quando o usuário escolhe uma página pública de cifra na janela auxiliar de busca.</li>
+      <li><code>tabs</code> / <code>activeTab</code>: Gerenciar a janela auxiliar de pesquisa aberta pelo usuário e permitir a comunicação entre o pop-up da extensão e a aba ativa do YouTube.</li>
+    </ul>
+
+    <h2>3. Compartilhamento de Dados e Serviços de Terceiros</h2>
+    <p>Não vendemos, alugamos ou compartilhamos informações pessoais para fins publicitários. O tráfego de rede externo ocorre apenas nas seguintes situações:</p>
+    <ul>
+      <li><strong>Cloudflare Workers & Stripe:</strong> Ao realizar login PRO na extensão, o e-mail informado é transmitido por conexão criptografada (HTTPS) para nossa API de autenticação na Cloudflare, que verifica o status ativo da assinatura junto à Stripe.</li>
+      <li><strong>Pesquisa Aberta e Páginas Públicas:</strong> Ao clicar em <em>"Buscar Cifra"</em>, o navegador abre uma busca no Google para que o próprio usuário selecione a página pública de sua preferência, exibindo sempre o link de atribuição da fonte original.</li>
+    </ul>
+
+    <h2>4. Direitos do Usuário (LGPD e GDPR)</h2>
+    <p>Em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018) e o Regulamento Geral sobre a Proteção de Dados (GDPR), você pode exercer seus direitos a qualquer momento:</p>
+    <ul>
+      <li><strong>Remoção imediata de dados locais:</strong> Basta desinstalar a extensão ou limpar os dados da extensão nas configurações do Google Chrome para apagar todo o armazenamento local.</li>
+      <li><strong>Consulta, retificação ou exclusão de cadastro PRO:</strong> Solicitações referentes ao e-mail de validação de licença podem ser feitas pelo canal de suporte oficial na página da extensão na Chrome Web Store.</li>
+    </ul>
+
+    <h2>5. Segurança das Informações</h2>
+    <p>Todas as requisições de validação de assinatura utilizam criptografia TLS/HTTPS. Os dados de pagamento são protegidos sob certificação PCI-DSS Nível 1 diretamente nos servidores da Stripe.</p>
+
+    <h2>6. Independência de Marcas</h2>
+    <p>O <strong>CifraTube Ultra</strong> é uma ferramenta independente desenvolvida por <strong>Empresa Enoque Leite</strong>, não possuindo vínculo, patrocínio ou afiliação oficial com o YouTube, Google LLC ou portais de cifras de terceiros.</p>
 
     <footer>
-      <p>
-        <strong>Desenvolvido por Empresa Enoque Leite</strong> •
-        <a href="privacidade.html">Política de Privacidade</a>
-      </p>
-      <p class="disclaimer">
-        O CifraTube Ultra é uma ferramenta independente de produtividade musical e não possui vínculo, afiliação ou endosso do YouTube, Google ou portais de cifras de terceiros.
-      </p>
+      Desenvolvido por Empresa Enoque Leite — Todos os direitos reservados.
     </footer>
   </div>
 </body>
