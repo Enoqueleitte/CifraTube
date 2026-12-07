@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CifraTube Ultra — Cifras Sincronizadas & Visor Karaokê no YouTube</title>
+  <title>CifraTube Ultra — Karaokê CC, Cifras &amp; Dicionário de Acordes</title>
+  <meta name="description" content="Toque e cante suas músicas favoritas no YouTube com Visor estilo Karaokê, cifras sincronizadas em tempo real, modo 2 colunas e dicionário de acordes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CifraTube Ultra — Karaokê CC, Cifras &amp; Dicionário de Acordes" />
+  <meta property="og:description" content="Acompanhe cifras e letras sincronizadas diretamente sobre o player do YouTube com Visor estilo Karaokê, modo 2 colunas e dicionário visual de acordes." />
+  <meta property="og:image" content="https://i.imgur.com/dsuVuvN.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CifraTube Ultra — Karaokê CC, Cifras &amp; Dicionário de Acordes" />
+  <meta name="twitter:description" content="Acompanhe cifras e letras sincronizadas diretamente sobre o player do YouTube com Visor estilo Karaokê." />
+  <meta name="twitter:image" content="https://i.imgur.com/dsuVuvN.png" />
+  <link rel="icon" type="image/png" href="https://i.imgur.com/dsuVuvN.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -86,45 +96,6 @@
     .live-dot {
       animation: livePulseRing 2s infinite;
     }
-
-    @keyframes floatNote {
-      0% {
-        transform: translateY(0) rotate(-6deg) scale(0.95);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.42;
-      }
-      80% {
-        opacity: 0.35;
-      }
-      100% {
-        transform: translateY(-160px) rotate(12deg) scale(1.12);
-        opacity: 0;
-      }
-    }
-
-    .floating-music-note {
-      position: fixed;
-      pointer-events: none;
-      z-index: 30;
-      font-weight: 800;
-      animation: floatNote 5.5s ease-in-out forwards;
-      text-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
-    }
-
-    @keyframes beatPulseCard {
-      0% {
-        box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.32);
-      }
-      100% {
-        box-shadow: 0 0 0 14px rgba(0, 229, 255, 0);
-      }
-    }
-
-    .beat-pulse {
-      animation: beatPulseCard 0.42s ease-out;
-    }
   </style>
 </head>
 <body class="bg-stage-950 text-slate-100 font-sans antialiased selection:bg-neon-cyan selection:text-stage-950 overflow-x-hidden">
@@ -133,8 +104,6 @@
     <div class="stage-glow-cyan absolute -top-28 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-neon-cyan/15 blur-3xl"></div>
     <div class="stage-glow-amber absolute top-44 -right-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-neon-amber/15 blur-3xl"></div>
   </div>
-  <!-- Camada para partículas e notas musicais animadas -->
-  <div id="music-fx-layer" class="pointer-events-none fixed inset-0 overflow-hidden z-30" aria-hidden="true"></div>
 
   <!-- Cabeçalho Principal -->
   <header class="sticky top-0 z-40 bg-stage-950/90 backdrop-blur-md border-b border-slate-800/80">
@@ -156,6 +125,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#galeria" class="hover:text-neon-cyan transition-colors">Imagens</a>
         <a href="#novidades" class="hover:text-neon-cyan transition-colors">Novidades</a>
         <a href="#temas" class="hover:text-neon-cyan transition-colors">Demonstração</a>
         <a href="#navegadores" class="hover:text-neon-cyan transition-colors">Navegadores</a>
@@ -164,15 +134,12 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button
-          type="button"
-          id="btn-ambient-toggle-nav"
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-extrabold bg-stage-850 hover:bg-stage-800 text-neon-cyan border border-neon-cyan/40 transition-all cursor-pointer"
-          title="Ativar ou pausar riff de rock ambiente e efeitos sonoros"
+        <a
+          href="#navegadores"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-stage-850 hover:bg-stage-800 text-neon-cyan border border-neon-cyan/40 transition-all"
         >
-          <span id="ambient-nav-icon">🔇</span>
-          <span id="ambient-nav-label" class="hidden sm:inline">Rock Ambiente: OFF</span>
-        </button>
+          <span>🧩 Instalar Grátis</span>
+        </a>
         <a
           href="#planos"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-neon-amber to-amber-400 hover:brightness-105 text-stage-950 shadow-md shadow-neon-amber/20 transition-all"
@@ -194,9 +161,9 @@
           </div>
 
           <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black tracking-tight text-white leading-[1.12] mb-5">
-            Toque Suas Musicas no YouTube com
+            Toque e cante no YouTube com
             <span class="bg-gradient-to-r from-neon-amber via-amber-300 to-neon-cyan bg-clip-text text-transparent">
-              Visor Estilo Karaokê com cifras sincronizadas
+              Visor Karaokê e cifras sincronizadas
             </span>
             em tempo real
           </h1>
@@ -245,49 +212,32 @@
           </div>
         </div>
 
-        <!-- Cena musical com músicos ao vivo + preview do painel, Dicionário e Visor Karaokê -->
+        <!-- Preview da captura real + painel sincronizado -->
         <div class="lg:col-span-5 min-w-0 space-y-4">
-          <!-- Cena de ensaio / palco com músicos -->
-          <div id="live-stage-card" class="p-4 rounded-2xl bg-gradient-to-r from-stage-900 via-stage-850 to-stage-900 border border-slate-700/80 shadow-xl transition-shadow">
-            <div class="flex items-center justify-between gap-2 mb-3">
+          <div id="live-stage-card" class="rounded-2xl bg-gradient-to-br from-stage-900 via-stage-850 to-stage-900 border border-neon-cyan/40 shadow-2xl overflow-hidden transition-shadow">
+            <div class="px-4 py-2.5 bg-stage-950/90 border-b border-slate-800 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="live-dot w-2.5 h-2.5 rounded-full bg-neon-emerald inline-block"></span>
-                <span class="text-[11px] font-black uppercase tracking-wider text-white">Ensaio &amp; Palco ao Vivo</span>
+                <span class="text-[11px] font-black uppercase tracking-wider text-white">Painel Completo + Dicionário de Acordes</span>
               </div>
-              <span class="text-[11px] font-mono font-bold text-neon-cyan">120 BPM • TOM G</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="p-2.5 rounded-xl bg-stage-950/85 border border-slate-800 flex flex-col items-center text-center">
-                <span class="text-2xl mb-1" aria-hidden="true">🎸</span>
-                <span class="text-[11px] font-extrabold text-white">Violão &amp; Guitarra</span>
-                <span class="text-[10px] text-neon-amber font-semibold">Diagramas ao vivo</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-stage-950/85 border border-slate-800 flex flex-col items-center text-center">
-                <span class="text-2xl mb-1" aria-hidden="true">🎤</span>
-                <span class="text-[11px] font-extrabold text-white">Visor Karaokê</span>
-                <span class="text-[10px] text-neon-cyan font-semibold">Acordes + Letra</span>
-              </div>
-              <div class="p-2.5 rounded-xl bg-stage-950/85 border border-slate-800 flex flex-col items-center text-center">
-                <span class="text-2xl mb-1" aria-hidden="true">🎹</span>
-                <span class="text-[11px] font-extrabold text-white">Teclado &amp; Banda</span>
-                <span class="text-[10px] text-neon-emerald font-semibold">Notas &amp; Tom -½/+½</span>
+              <div class="flex items-end gap-1 h-4 shrink-0" aria-hidden="true">
+                <span class="eq-bar w-1 h-4 rounded-full bg-neon-amber" style="animation-delay: 0s;"></span>
+                <span class="eq-bar w-1 h-4 rounded-full bg-neon-cyan" style="animation-delay: 0.15s;"></span>
+                <span class="eq-bar w-1 h-4 rounded-full bg-neon-emerald" style="animation-delay: 0.3s;"></span>
+                <span class="eq-bar w-1 h-4 rounded-full bg-neon-amber" style="animation-delay: 0.45s;"></span>
               </div>
             </div>
-
-            <!-- Equalizador musical tocando -->
-            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-3">
-              <span class="text-[11px] text-slate-300 font-medium truncate">
-                ♪ Tocando agora: <strong class="text-white">Horizonte Azul (Live Studio)</strong>
-              </span>
-              <div class="flex items-end gap-1 h-5 shrink-0" aria-hidden="true">
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-amber" style="animation-delay: 0s;"></span>
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-cyan" style="animation-delay: 0.15s;"></span>
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-emerald" style="animation-delay: 0.3s;"></span>
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-amber" style="animation-delay: 0.45s;"></span>
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-cyan" style="animation-delay: 0.6s;"></span>
-                <span class="eq-bar w-1 h-5 rounded-full bg-neon-emerald" style="animation-delay: 0.22s;"></span>
-              </div>
+            <div class="relative bg-black">
+              <img
+                src="https://i.imgur.com/mClYJ5s.png"
+                alt="Painel CifraTube Ultra mostrando cifra, controles de transposição e diagrama de acorde no violão e teclado"
+                class="w-full h-auto block object-cover"
+                onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='https://i.imgur.com/mClYJ5s.jpg';}else{this.style.display='none';}"
+              />
+            </div>
+            <div class="px-4 py-2.5 bg-stage-950/90 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-300">
+              <span>🎸 Diagramas no violão e teclado ao passar o mouse</span>
+              <a href="#galeria" class="font-bold text-neon-cyan hover:underline shrink-0">Ver Galeria ↗</a>
             </div>
           </div>
 
@@ -337,6 +287,59 @@
                 <div class="text-white font-bold mt-0.5 break-words">E a música guia o nosso caminhar</div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria Visual da Extensão na Prática -->
+    <section id="galeria" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/70">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-neon-cyan">Por dentro do CifraTube Ultra</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
+          Veja o painel completo e o Visor Karaokê em ação
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 mt-3">
+          Acompanhe a cifra inteira com dicionário instantâneo de acordes (violão e teclado) ou ative o visor flutuante diretamente sobre o vídeo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Imagem 1: Visor Karaokê sobre o Vídeo -->
+        <div class="rounded-3xl bg-stage-900 border border-slate-800 hover:border-neon-amber/50 overflow-hidden shadow-2xl shadow-black/70 transition-all flex flex-col">
+          <div class="px-4 py-3 bg-stage-950 border-b border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-neon-amber">🎤 Visor Estilo Karaokê Flutuante</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/35">Acordes + Letra</span>
+          </div>
+          <div class="bg-black overflow-hidden">
+            <img
+              src="https://i.imgur.com/8qKPQxL.png"
+              alt="Visor Estilo Karaokê flutuante sobre o vídeo exibindo cifra sincronizada, onda sonora e próximo verso"
+              class="w-full h-auto block hover:scale-[1.02] transition-transform duration-300"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='https://i.imgur.com/8qKPQxL.jpg';}"
+            />
+          </div>
+          <div class="p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Toque sem tirar os olhos do vídeo: o <strong class="text-white">Visor Estilo Karaokê</strong> posiciona cada acorde sobre a sílaba exata, exibe barra visual de ritmo, mostra a <strong class="text-neon-amber">prévia do próximo verso</strong> e traz botões rápidos de voltar <strong class="text-white">-20s / -10s</strong>.
+          </div>
+        </div>
+
+        <!-- Imagem 2: Painel + Dicionário de Acordes -->
+        <div class="rounded-3xl bg-stage-900 border border-slate-800 hover:border-neon-cyan/50 overflow-hidden shadow-2xl shadow-black/70 transition-all flex flex-col">
+          <div class="px-4 py-3 bg-stage-950 border-b border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-neon-cyan">🎸 Painel Completo + Dicionário de Acordes</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-neon-amber/15 text-neon-amber border border-neon-amber/35">Violão &amp; Teclado</span>
+          </div>
+          <div class="bg-black overflow-hidden">
+            <img
+              src="https://i.imgur.com/mClYJ5s.png"
+              alt="Painel CifraTube Ultra mostrando cifra, controles de transposição e diagrama de acorde no violão e teclado"
+              class="w-full h-auto block hover:scale-[1.02] transition-transform duration-300"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='https://i.imgur.com/mClYJ5s.jpg';}"
+            />
+          </div>
+          <div class="p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Passe o mouse sobre qualquer acorde para visualizar na hora o <strong class="text-white">diagrama de casas no violão</strong> e as <strong class="text-neon-cyan">teclas iluminadas no teclado</strong>, além dos controles de tom (<code class="text-neon-amber">-½ / +½</code>), rolagem e sincronização.
           </div>
         </div>
       </div>
@@ -417,15 +420,15 @@
       </div>
     </section>
 
-    <!-- Demonstração dos Temas, Painel Lateral e Visor Karaokê em cena realista de estúdio -->
+    <!-- Demonstração Interativa: Temas, Dicionário de Acordes ao passar o mouse e Visor Karaokê -->
     <section id="temas" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/70">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-neon-cyan">Temas Visuais &amp; Estúdio ao Vivo</span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-neon-cyan">Demonstração Interativa</span>
         <h2 class="text-2xl sm:text-4xl font-black text-white mt-2">
-          Teste os temas e o Visor Karaokê na prática
+          Teste os temas, o tom e o Dicionário de Acordes
         </h2>
         <p class="text-sm sm:text-base text-slate-400 mt-3">
-          Ative o <strong class="text-neon-cyan">Rock Ambiente</strong>, alterne entre os temas e teste a mudança de tom (<code class="text-slate-200">-½</code> / <code class="text-slate-200">+½</code>) ou o modo de sincronia (<strong class="text-slate-200">CC / Sequência</strong>).
+          Passe o mouse (ou toque) sobre qualquer acorde para ver o <strong class="text-neon-amber">diagrama do violão e teclado</strong>, alterne entre os temas e teste <code class="text-slate-200">-½</code> / <code class="text-slate-200">+½</code> ou <strong class="text-slate-200">Sinc: CC / Sequência</strong>.
         </p>
       </div>
 
@@ -475,7 +478,7 @@
         </button>
       </div>
 
-      <!-- Player cinematográfico realista de estúdio / show + painel lateral + Visor Karaokê flutuante -->
+      <!-- Player de estúdio + painel lateral + Visor Karaokê flutuante -->
       <div class="rounded-3xl overflow-hidden border border-slate-700/90 bg-stage-900 shadow-2xl shadow-black/80">
         <!-- Barra superior do player -->
         <div class="px-4 py-2.5 bg-stage-950/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -484,13 +487,6 @@
             <span>Horizonte Azul — Live Session (4K Studio)</span>
           </div>
           <div class="flex items-center gap-2">
-            <button
-              type="button"
-              id="btn-studio-sound"
-              class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-neon-amber/20 hover:bg-neon-amber/30 text-neon-amber border border-neon-amber/45 transition-all cursor-pointer"
-            >
-              🎸 Ouvir Riff de Rock
-            </button>
             <span id="demo-theme-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/30">
               Tema: Cyber Neon
             </span>
@@ -498,9 +494,8 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Cena cinematográfica realista com luzes volumétricas de palco, silhuetas realistas e espectrograma ao vivo -->
+          <!-- Cena visual de palco e visualizador -->
           <div class="lg:col-span-7 min-w-0 relative min-h-[380px] sm:min-h-[460px] p-4 sm:p-6 flex flex-col justify-between bg-[#060913] overflow-hidden">
-            <!-- Feixes volumétricos de iluminação de palco -->
             <div
               class="pointer-events-none absolute -top-24 left-1/4 w-72 h-[460px] -rotate-12 opacity-40 blur-2xl"
               style="background: linear-gradient(180deg, rgba(0,229,255,0.55) 0%, rgba(14,165,233,0.12) 60%, transparent 100%);"
@@ -509,7 +504,6 @@
               class="pointer-events-none absolute -top-24 right-1/4 w-72 h-[460px] rotate-12 opacity-35 blur-2xl"
               style="background: linear-gradient(180deg, rgba(255,159,28,0.55) 0%, rgba(217,70,239,0.14) 60%, transparent 100%);"
             ></div>
-            <!-- Neblina suave de estúdio -->
             <div
               class="pointer-events-none absolute inset-0"
               style="background: radial-gradient(circle at 50% 35%, rgba(15,23,42,0.1) 0%, rgba(3,6,14,0.88) 82%);"
@@ -521,15 +515,14 @@
                 <span class="w-2 h-2 rounded-full bg-neon-emerald animate-ping"></span>
                 <span>Visor Estilo Karaokê sobre o vídeo</span>
               </span>
-              <span id="demo-video-clock" class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-mono text-slate-300 border border-white/10">
+              <span class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-mono text-slate-300 border border-white/10">
                 01:48 / 04:12
               </span>
             </div>
 
-            <!-- Cena fotográfica estilizada em camadas com profundidade de campo e silhuetas de palco -->
+            <!-- Espectrograma e destaques de palco -->
             <div class="relative z-10 my-2 flex flex-col items-center justify-center">
               <div class="w-full max-w-xl rounded-2xl border border-white/10 bg-gradient-to-b from-slate-900/60 via-slate-950/75 to-black/90 p-3 sm:p-4 backdrop-blur-sm shadow-inner">
-                <!-- Luzes superiores de treliça de palco -->
                 <div class="flex items-center justify-between px-4 mb-2 opacity-80">
                   <span class="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_16px_4px_rgba(34,211,238,0.85)]"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.85)]"></span>
@@ -537,10 +530,8 @@
                   <span class="w-2.5 h-2.5 rounded-full bg-cyan-300 shadow-[0_0_16px_4px_rgba(34,211,238,0.85)]"></span>
                 </div>
 
-                <!-- Espectrograma / Ondas sonoras ao vivo no fundo do estúdio -->
                 <canvas id="studio-visualizer-canvas" class="w-full h-24 sm:h-28 rounded-xl block"></canvas>
 
-                <!-- Silhuetas realistas de estúdio (vocalista, guitarrista e produtor/synth) -->
                 <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                   <div class="px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10">
                     <div class="text-xs font-extrabold text-white">🎙️ Vocal Principal</div>
@@ -551,8 +542,8 @@
                     <div class="text-[10px] text-amber-300 mt-0.5">Diagramas ao passar o mouse</div>
                   </div>
                   <div class="px-2.5 py-2 rounded-xl bg-white/[0.04] border border-white/10">
-                    <div class="text-xs font-extrabold text-white">🎛️ Bateria &amp; Baixo</div>
-                    <div class="text-[10px] text-emerald-300 mt-0.5">Groove Rock 120 BPM</div>
+                    <div class="text-xs font-extrabold text-white">🎹 Teclado &amp; Banda</div>
+                    <div class="text-[10px] text-emerald-300 mt-0.5">Notas &amp; Tom -½ / +½</div>
                   </div>
                 </div>
               </div>
@@ -564,7 +555,7 @@
                 <span class="truncate" id="demo-k-mode-label">⋮⋮ 🎤 Visor (CC Ao Vivo)</span>
                 <span class="font-mono shrink-0">Horizonte Azul</span>
               </div>
-              <div id="demo-karaoke-chords" class="font-mono text-[11px] sm:text-xs font-extrabold text-neon-amber tracking-wide overflow-x-auto whitespace-nowrap">
+              <div id="demo-karaoke-chords" class="font-mono text-[11px] sm:text-xs font-extrabold text-neon-amber tracking-wide overflow-x-auto whitespace-nowrap" data-chord-base="Em7          C9           G            D/F#">
                 Em7          C9           G            D/F#
               </div>
               <div id="demo-karaoke-lyric" class="font-mono text-xs sm:text-base font-bold mt-0.5 break-words">
@@ -580,10 +571,9 @@
             </div>
           </div>
 
-          <!-- Painel lateral do CifraTube com controles interativos de tom, sincronia e cifra rolável -->
+          <!-- Painel lateral do CifraTube com controles interativos -->
           <div id="demo-sidebar-panel" class="lg:col-span-5 min-w-0 p-4 sm:p-5 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col justify-between transition-all bg-stage-950/95 text-slate-100">
             <div>
-              <!-- Cabeçalho do painel -->
               <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full bg-neon-emerald"></span>
@@ -599,7 +589,6 @@
                 </div>
               </div>
 
-              <!-- Barra de status e alternância de sincronia -->
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <button type="button" id="btn-demo-sync-toggle" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-neon-cyan border border-cyan-500/40 font-extrabold cursor-pointer transition-all">
                   🎯 Sinc: CC
@@ -610,9 +599,12 @@
                 <span class="font-mono opacity-75">18 / 64</span>
               </div>
 
-              <!-- Linhas da cifra com destaque ▶ AGORA -->
-              <div class="mt-3.5 space-y-2.5 font-mono text-[11px] sm:text-xs overflow-x-auto">
-                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-75">
+              <div class="mt-3 px-3 py-1.5 rounded-lg bg-neon-amber/10 border border-neon-amber/30 text-[11px] text-amber-200">
+                💡 <strong>Passe o mouse</strong> (ou toque) em qualquer acorde abaixo para abrir o diagrama de violão e teclado!
+              </div>
+
+              <div class="mt-3 space-y-2.5 font-mono text-[11px] sm:text-xs overflow-x-auto">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-90">
                   <div class="font-extrabold text-neon-amber whitespace-pre" data-chord-base="G            D/F#">G            D/F#</div>
                   <div class="mt-0.5 break-words">Quando as luzes acendem no estúdio</div>
                 </div>
@@ -625,7 +617,7 @@
                   <div class="font-bold mt-0.5 break-words">E o grave pulsa forte iluminando o som</div>
                 </div>
 
-                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-80">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 opacity-90">
                   <div class="font-extrabold text-neon-amber whitespace-pre" data-chord-base="Am7          D7">Am7          D7</div>
                   <div class="mt-0.5 break-words">Cada acorde guia a nossa voz</div>
                 </div>
@@ -640,6 +632,36 @@
         </div>
       </div>
     </section>
+
+    <!-- Popover Flutuante do Dicionário de Acordes (Violão & Teclado) -->
+    <div
+      id="chord-dictionary-popover"
+      class="fixed z-50 hidden w-[300px] sm:w-[330px] rounded-2xl bg-[#0b1324]/98 backdrop-blur-xl border border-neon-cyan/50 shadow-2xl shadow-black/90 p-3.5 text-slate-100 pointer-events-none transition-opacity duration-150"
+      role="tooltip"
+    >
+      <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <span id="popover-chord-name" class="text-base font-black text-neon-amber font-mono">G</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Acorde</span>
+        </div>
+        <span id="popover-chord-notes" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/35">
+          Notas: G • B • D
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 items-stretch">
+        <div class="rounded-xl bg-stage-950/90 border border-slate-800 p-2 flex flex-col items-center">
+          <span class="text-[10px] font-extrabold text-slate-300 mb-1">🎸 VIOLÃO</span>
+          <div id="popover-guitar-svg" class="w-full flex justify-center"></div>
+        </div>
+
+        <div class="rounded-xl bg-stage-950/90 border border-slate-800 p-2 flex flex-col items-center justify-between">
+          <span class="text-[10px] font-extrabold text-slate-300 mb-1">🎹 TECLADO</span>
+          <div id="popover-piano-svg" class="w-full flex justify-center my-auto"></div>
+          <span class="text-[9px] text-slate-400 mt-1">Tríade / Tétrade</span>
+        </div>
+      </div>
+    </div>
 
     <!-- Disponibilidade nos Navegadores (Chrome Web Store & Edge) -->
     <section id="navegadores" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-800/70">
@@ -736,7 +758,7 @@
             </div>
 
             <p class="text-sm text-slate-300 leading-relaxed mb-5">
-              Disponível na loja de complementos do Microsoft Edge com Visor Karaokê, modo 2 colunas, dicionário de acordes e sincronização flexível.
+              Instalação direta pela loja oficial do Microsoft Edge, com atualizações automáticas, 5 minutos diários gratuitos sem login e acesso PRO opcional.
             </p>
 
             <ul class="space-y-2 text-xs text-slate-300 mb-6">
@@ -746,7 +768,11 @@
               </li>
               <li class="flex items-center gap-2">
                 <span class="text-neon-cyan font-bold">•</span>
-                <span><strong>Compatibilidade cruzada:</strong> o Edge também aceita extensões da Chrome Web Store, e a mesma conta PRO funciona entre navegadores</span>
+                <span><strong>Compatibilidade cruzada:</strong> todos os recursos (Visor Karaokê, 2 Colunas, Dicionário de Acordes) e a mesma conta PRO funcionam entre navegadores</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-neon-cyan font-bold">•</span>
+                <span><strong>Atalho rápido:</strong> <code class="text-slate-200 bg-stage-850 px-1.5 py-0.5 rounded">Alt + C</code> para abrir/ocultar o painel</span>
               </li>
             </ul>
           </div>
@@ -989,60 +1015,105 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ Recolhível (Accordion) -->
     <section id="faq" class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto border-t border-slate-800/70">
       <div class="text-center mb-10">
         <span class="text-xs font-extrabold uppercase tracking-wider text-neon-cyan">Perguntas Frequentes</span>
         <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Dúvidas rápidas</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-2">Clique em uma pergunta para expandir ou recolher a resposta.</p>
       </div>
 
-      <div class="space-y-4">
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Como funciona o modo de sincronização (CC vs. Sequência)?</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Você escolhe! Quando o vídeo tem legenda CC e a letra da cifra bate com o que está sendo cantado, deixe o botão <strong>🎯 Sinc: CC</strong> ativado para acompanhar verso a verso ao vivo. Se o vídeo não tiver legenda CC ou a versão da cifra tiver pequenas diferenças na letra, clique no botão para alternar para <strong>📜 Sinc: Sequência</strong> e acompanhar pela rolagem contínua e pelo marcador <em>"Começa aqui"</em>.
-          </p>
+      <div class="space-y-3" id="faq-accordion">
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="true"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Como funciona o modo de sincronização (CC vs. Sequência)?</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200 rotate-180">⌄</span>
+          </button>
+          <div class="faq-content px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+            Você escolhe! Quando o vídeo tem legenda CC e a letra da cifra bate com o que está sendo cantado, deixe o botão <strong class="text-slate-200">🎯 Sinc: CC</strong> ativado para acompanhar verso a verso ao vivo. Se o vídeo não tiver legenda CC ou a versão da cifra tiver pequenas diferenças na letra, clique no botão para alternar para <strong class="text-slate-200">📜 Sinc: Sequência</strong> e acompanhar pela rolagem contínua e pelo marcador <em class="text-slate-200">"Começa aqui"</em>.
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Preciso fazer login para usar o CifraTube Ultra?</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="false"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Preciso fazer login para usar o CifraTube Ultra?</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200">⌄</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
             Não. O plano gratuito funciona imediatamente sem login, com 5 minutos diários que pausam automaticamente quando o painel é fechado. O login serve apenas para quem assina o plano PRO.
-          </p>
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Como ativo o PRO após assinar?</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Após concluir a assinatura, abra o ícone do CifraTube Ultra no navegador, clique em <strong>"Já é PRO? Fazer Login"</strong>, informe o mesmo e-mail usado no pagamento e crie sua senha no primeiro acesso.
-          </p>
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="false"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Como ativo o PRO após assinar?</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200">⌄</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+            Após concluir a assinatura, abra o ícone do CifraTube Ultra no navegador, clique em <strong class="text-slate-200">"Já é PRO? Fazer Login"</strong>, informe o mesmo e-mail usado no pagamento e crie sua senha no primeiro acesso.
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Em quais navegadores a extensão está disponível?</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            O CifraTube Ultra está disponível na <strong>Chrome Web Store</strong> (Google Chrome) e no <strong>Microsoft Edge Add-ons</strong> (Microsoft Edge). Além disso, por ser compatível com navegadores baseados em Chromium, extensões da Chrome Web Store também podem ser instaladas em outros navegadores como <strong>Brave</strong>, <strong>Opera</strong> e <strong>Vivaldi</strong>.
-          </p>
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="false"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Em quais navegadores a extensão está disponível?</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200">⌄</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+            O CifraTube Ultra está disponível na <strong class="text-slate-200">Chrome Web Store</strong> (Google Chrome) e no <strong class="text-slate-200">Microsoft Edge Add-ons</strong> (Microsoft Edge), oferecendo os mesmos recursos, atualizações automáticas e 5 minutos diários gratuitos sem login em ambas as lojas. Além disso, por ser compatível com navegadores baseados em Chromium, extensões da Chrome Web Store também podem ser instaladas no <strong class="text-slate-200">Brave</strong>, <strong class="text-slate-200">Opera</strong> e <strong class="text-slate-200">Vivaldi</strong>.
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Como funciona o cupom CIFRABLACK e o desconto do plano anual?</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            No <strong>PRO Mensal</strong>, o cupom <strong class="text-neon-amber">CIFRABLACK</strong> aplica <strong>50% de desconto no 1º mês</strong> (R$ 4,95 no primeiro mês e R$ 9,90/mês a partir do segundo). No <strong>PRO Anual</strong>, você paga <strong>R$ 79,90/ano</strong> em vez de <strong>R$ 118,80</strong> (9,90 × 12), garantindo <strong>33% de economia</strong>. Ambas as opções aceitam <strong>Cartão de Crédito e PIX recorrente</strong>.
-          </p>
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="false"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Como funciona o cupom CIFRABLACK e o desconto do plano anual?</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200">⌄</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+            No <strong class="text-slate-200">PRO Mensal</strong>, o cupom <strong class="text-neon-amber">CIFRABLACK</strong> aplica <strong class="text-slate-200">50% de desconto no 1º mês</strong> (R$ 4,95 no primeiro mês e R$ 9,90/mês a partir do segundo). No <strong class="text-slate-200">PRO Anual</strong>, você paga <strong class="text-slate-200">R$ 79,90/ano</strong> em vez de <strong class="text-slate-200">R$ 118,80</strong> (9,90 × 12), garantindo <strong class="text-slate-200">33% de economia</strong>. Ambas as opções aceitam <strong class="text-slate-200">Cartão de Crédito e PIX recorrente</strong>.
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-stage-900 border border-slate-800">
-          <h3 class="text-sm sm:text-base font-bold text-white mb-1.5">Posso cancelar quando quiser? Veja o passo a passo:</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-3">
-            Sim! Não há fidelidade nem multa. Você pode cancelar a renovação automática a qualquer momento e continua usando o acesso PRO até o fim do período já pago:
-          </p>
-          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-300">
-            <li>Abra o recibo ou e-mail de confirmação enviado pela <strong>Stripe</strong> no momento da assinatura e clique em <strong>"Gerenciar assinatura"</strong> (ou acesse diretamente o <a id="faq-cancel-link" href="https://billing.stripe.com/p/login/test_ficticio_portal_cliente" target="_blank" rel="noopener noreferrer" class="underline font-bold text-neon-cyan hover:text-white">Portal de Cancelamento Stripe ↗</a>).</li>
-            <li>Informe o <strong>mesmo e-mail</strong> utilizado na compra para receber o código/link de acesso seguro ao painel da assinatura.</li>
-            <li>Dentro do painel da assinatura, clique no botão <strong>"Cancelar plano"</strong> (ou <strong>"Cancelar assinatura"</strong>) e confirme.</li>
-            <li>Pronto! Nenhuma nova cobrança será feita no seu Cartão de Crédito ou PIX recorrente.</li>
-          </ol>
+        <div class="faq-item rounded-2xl bg-stage-900 border border-slate-800 overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-stage-850/70 transition-colors"
+            aria-expanded="false"
+          >
+            <span class="text-sm sm:text-base font-bold text-white">Posso cancelar quando quiser? Veja o passo a passo:</span>
+            <span class="faq-icon text-neon-cyan font-black text-lg shrink-0 transition-transform duration-200">⌄</span>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/70 pt-3">
+            <p class="mb-3">
+              Sim! Não há fidelidade nem multa. Você pode cancelar a renovação automática a qualquer momento e continua usando o acesso PRO até o fim do período já pago:
+            </p>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-300">
+              <li>Abra o recibo ou e-mail de confirmação enviado pela <strong class="text-white">Stripe</strong> no momento da assinatura e clique em <strong class="text-white">"Gerenciar assinatura"</strong> (ou acesse diretamente o <a id="faq-cancel-link" href="https://billing.stripe.com/p/login/test_ficticio_portal_cliente" target="_blank" rel="noopener noreferrer" class="underline font-bold text-neon-cyan hover:text-white">Portal de Cancelamento Stripe ↗</a>).</li>
+              <li>Informe o <strong class="text-white">mesmo e-mail</strong> utilizado na compra para receber o código/link de acesso seguro ao painel da assinatura.</li>
+              <li>Dentro do painel da assinatura, clique no botão <strong class="text-white">"Cancelar plano"</strong> (ou <strong class="text-white">"Cancelar assinatura"</strong>) e confirme.</li>
+              <li>Pronto! Nenhuma nova cobrança será feita no seu Cartão de Crédito ou PIX recorrente.</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -1061,9 +1132,10 @@
           />
           <span class="font-extrabold text-white">CifraTube Ultra</span>
           <span>•</span>
-          <span>Cifras Sincronizadas &amp; Visor Karaokê no YouTube</span>
+          <span>Karaokê CC, Cifras &amp; Dicionário de Acordes</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-5">
+          <a href="#galeria" class="hover:text-neon-cyan transition-colors">Imagens</a>
           <a href="#novidades" class="hover:text-neon-cyan transition-colors">Novidades</a>
           <a href="#temas" class="hover:text-neon-cyan transition-colors">Demonstração</a>
           <a href="#navegadores" class="hover:text-neon-cyan transition-colors">Chrome &amp; Edge</a>
@@ -1077,48 +1149,28 @@
     </div>
   </footer>
 
-  <!-- Barra Flutuante Única: Baixar Extensão, Assinar PRO e Som Rock -->
-  <div class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 z-50 flex items-center justify-between sm:justify-end gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-stage-900/95 backdrop-blur-md border border-slate-700/90 shadow-2xl shadow-black/85">
+  <!-- Barra Flutuante de Ação Rápida: Baixar Extensão e Assinar PRO -->
+  <div class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-4 z-50 flex items-center justify-center sm:justify-end gap-2.5 px-3.5 py-2 rounded-2xl bg-stage-900/95 backdrop-blur-md border border-slate-700/90 shadow-2xl shadow-black/85">
     <a
       href="#navegadores"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-stage-850 hover:bg-stage-800 text-neon-cyan border border-neon-cyan/40 transition-all"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-stage-850 hover:bg-stage-800 text-neon-cyan border border-neon-cyan/40 transition-all"
       title="Baixar extensão para Chrome ou Edge"
     >
       <span>🧩</span>
-      <span>Baixar</span>
+      <span>Baixar Extensão</span>
     </a>
 
     <a
       href="#planos"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-neon-amber to-amber-400 hover:brightness-105 text-stage-950 shadow-sm transition-all"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-neon-amber to-amber-400 hover:brightness-105 text-stage-950 shadow-sm transition-all"
       title="Assinar CifraTube PRO"
     >
       <span>👑</span>
       <span>Assinar PRO</span>
     </a>
-
-    <div class="flex items-center gap-1.5 pl-1.5 border-l border-slate-800">
-      <button
-        type="button"
-        id="btn-ambient-toggle-float"
-        class="inline-flex items-center gap-1 text-xs font-extrabold text-white hover:text-neon-cyan transition-colors cursor-pointer"
-      >
-        <span id="ambient-float-icon" class="text-sm">🎸</span>
-        <span id="ambient-float-text" class="hidden md:inline">Rock ON</span>
-      </button>
-      <input
-        type="range"
-        id="ambient-volume-slider"
-        min="0"
-        max="100"
-        value="60"
-        aria-label="Volume do som ambiente Rock"
-        class="w-14 sm:w-16 accent-cyan-400 cursor-pointer"
-      />
-    </div>
   </div>
 
-  <!-- Script de configuração centralizada dos links, temas, visualizador e sintetizador Rock -->
+  <!-- Script de configuração centralizada dos links, temas, visualizador, dicionário de acordes e FAQ -->
   <script>
     (function () {
       const LINKS_CONFIG = {
@@ -1148,337 +1200,7 @@
       applyLinks();
 
       // =========================================================
-      // MOTOR DE ÁUDIO ROCK (WEB AUDIO API) + EFEITOS SONOROS
-      // =========================================================
-      let audioCtx = null;
-      let masterGain = null;
-      let rockBusGain = null;
-      let distortionCurve = null;
-      let isRockPlaying = true;
-      let userExplicitlyMuted = false;
-      let rockLoopTimer = null;
-      let stepIndex = 0;
-
-      const buildDistortionCurve = (amount = 38) => {
-        const samples = 44100;
-        const curve = new Float32Array(samples);
-        const deg = Math.PI / 180;
-        for (let i = 0; i < samples; i++) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
-        }
-        return curve;
-      };
-
-      const getSliderVolume = () => {
-        const slider = document.getElementById('ambient-volume-slider');
-        return slider ? Number(slider.value) / 100 : 0.6;
-      };
-
-      const ensureAudioEngine = () => {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return false;
-          audioCtx = new AudioContextClass();
-
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = getSliderVolume() * 0.55;
-          masterGain.connect(audioCtx.destination);
-
-          rockBusGain = audioCtx.createGain();
-          rockBusGain.gain.value = isRockPlaying ? 1 : 0;
-          rockBusGain.connect(masterGain);
-
-          distortionCurve = buildDistortionCurve(42);
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
-        return Boolean(audioCtx);
-      };
-
-      const playUiSfx = (type = 'click') => {
-        try {
-          if (!ensureAudioEngine() || audioCtx.state !== 'running') return;
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-
-          if (type === 'success') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(523.25, now);
-            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          } else if (type === 'tone') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, now);
-            osc.frequency.exponentialRampToValueAtTime(554.37, now + 0.09);
-            gain.gain.setValueAtTime(0.11, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-          } else {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(620, now);
-            osc.frequency.exponentialRampToValueAtTime(340, now + 0.055);
-            gain.gain.setValueAtTime(0.07, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-          }
-
-          osc.connect(gain);
-          gain.connect(masterGain);
-          osc.start(now);
-          osc.stop(now + 0.2);
-        } catch (err) {
-          // Ignora bloqueio antes da interação
-        }
-      };
-
-      // =========================================================
-      // EFEITOS VISUAIS DE MÚSICA (NOTAS FLUTUANTES + PULSO NA BATIDA)
-      // =========================================================
-      const musicFxLayer = document.getElementById('music-fx-layer');
-      const liveStageCard = document.getElementById('live-stage-card');
-      const MUSIC_SYMBOLS = ['♪', '♫', '♬', '♩', '𝄞'];
-
-      const spawnMusicNote = (customX = null, customY = null) => {
-        if (!musicFxLayer) return;
-        const note = document.createElement('span');
-        const symbol = MUSIC_SYMBOLS[Math.floor(Math.random() * MUSIC_SYMBOLS.length)];
-        const isCyan = Math.random() > 0.45;
-        note.textContent = symbol;
-        note.className = `floating-music-note text-base sm:text-xl ${isCyan ? 'text-neon-cyan' : 'text-neon-amber'}`;
-
-        const leftPos = customX !== null ? `${customX}px` : `${Math.floor(6 + Math.random() * 88)}vw`;
-        const topPos = customY !== null ? `${customY}px` : `${Math.floor(62 + Math.random() * 28)}vh`;
-        note.style.left = leftPos;
-        note.style.top = topPos;
-
-        musicFxLayer.appendChild(note);
-        window.setTimeout(() => {
-          note.remove();
-        }, 5500);
-      };
-
-      const triggerBeatVisual = () => {
-        if (liveStageCard) {
-          liveStageCard.classList.remove('beat-pulse');
-          void liveStageCard.offsetWidth;
-          liveStageCard.classList.add('beat-pulse');
-        }
-        if (Math.random() > 0.35) {
-          spawnMusicNote();
-        }
-      };
-
-      const playPowerChord = (rootFreq, duration, when) => {
-        if (!audioCtx || !rockBusGain) return;
-        const shaper = audioCtx.createWaveShaper();
-        shaper.curve = distortionCurve;
-        shaper.oversample = '2x';
-
-        const cabFilter = audioCtx.createBiquadFilter();
-        cabFilter.type = 'lowpass';
-        cabFilter.frequency.setValueAtTime(2400, when);
-
-        const chordGain = audioCtx.createGain();
-        chordGain.gain.setValueAtTime(0.001, when);
-        chordGain.gain.linearRampToValueAtTime(0.11, when + 0.015);
-        chordGain.gain.exponentialRampToValueAtTime(0.001, when + duration);
-
-        [rootFreq, rootFreq * 1.498].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          osc.type = idx === 0 ? 'sawtooth' : 'square';
-          osc.frequency.setValueAtTime(freq, when);
-          osc.detune.setValueAtTime(idx === 0 ? -5 : 6, when);
-          osc.connect(shaper);
-          osc.start(when);
-          osc.stop(when + duration + 0.02);
-        });
-
-        shaper.connect(cabFilter);
-        cabFilter.connect(chordGain);
-        chordGain.connect(rockBusGain);
-      };
-
-      const triggerRockStep = (step) => {
-        if (!audioCtx || !isRockPlaying || audioCtx.state !== 'running') return;
-        const now = audioCtx.currentTime;
-
-        if (step === 0 || step === 6 || step === 8 || step === 14) {
-          triggerBeatVisual();
-          const kickOsc = audioCtx.createOscillator();
-          const kickGain = audioCtx.createGain();
-          kickOsc.type = 'sine';
-          kickOsc.frequency.setValueAtTime(132, now);
-          kickOsc.frequency.exponentialRampToValueAtTime(44, now + 0.13);
-          kickGain.gain.setValueAtTime(0.32, now);
-          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-          kickOsc.connect(kickGain);
-          kickGain.connect(rockBusGain);
-          kickOsc.start(now);
-          kickOsc.stop(now + 0.17);
-        }
-
-        if (step === 4 || step === 12) {
-          const bufferSize = Math.floor(audioCtx.sampleRate * 0.13);
-          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const output = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            output[i] = Math.random() * 2 - 1;
-          }
-          const snareNoise = audioCtx.createBufferSource();
-          snareNoise.buffer = noiseBuffer;
-
-          const band = audioCtx.createBiquadFilter();
-          band.type = 'bandpass';
-          band.frequency.value = 1650;
-
-          const snareGain = audioCtx.createGain();
-          snareGain.gain.setValueAtTime(0.2, now);
-          snareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-
-          snareNoise.connect(band);
-          band.connect(snareGain);
-          snareGain.connect(rockBusGain);
-          snareNoise.start(now);
-        }
-
-        if (step % 2 === 0) {
-          const bufferSize = Math.floor(audioCtx.sampleRate * 0.04);
-          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-          const output = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            output[i] = Math.random() * 2 - 1;
-          }
-          const hatNoise = audioCtx.createBufferSource();
-          hatNoise.buffer = noiseBuffer;
-
-          const hp = audioCtx.createBiquadFilter();
-          hp.type = 'highpass';
-          hp.frequency.value = 6800;
-
-          const hatGain = audioCtx.createGain();
-          hatGain.gain.setValueAtTime(step % 4 === 0 ? 0.06 : 0.04, now);
-          hatGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-
-          hatNoise.connect(hp);
-          hp.connect(hatGain);
-          hatGain.connect(rockBusGain);
-          hatNoise.start(now);
-        }
-
-        const bar = Math.floor(stepIndex / 16) % 4;
-        const barRoots = [82.41, 65.41, 98.0, 73.42];
-        if (step % 2 === 0) {
-          const bassOsc = audioCtx.createOscillator();
-          const bassFilter = audioCtx.createBiquadFilter();
-          const bassGain = audioCtx.createGain();
-
-          bassOsc.type = 'triangle';
-          bassOsc.frequency.setValueAtTime(barRoots[bar], now);
-
-          bassFilter.type = 'lowpass';
-          bassFilter.frequency.setValueAtTime(420, now);
-
-          bassGain.gain.setValueAtTime(0.24, now);
-          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
-
-          bassOsc.connect(bassFilter);
-          bassFilter.connect(bassGain);
-          bassGain.connect(rockBusGain);
-          bassOsc.start(now);
-          bassOsc.stop(now + 0.22);
-        }
-
-        const guitarRoots = [164.81, 130.81, 196.0, 146.83];
-        if (step === 0 || step === 3 || step === 6 || step === 8 || step === 12) {
-          const dur = step === 3 || step === 12 ? 0.38 : 0.26;
-          playPowerChord(guitarRoots[bar], dur, now);
-        }
-      };
-
-      const updateAmbientButtonsUI = () => {
-        const navIcon = document.getElementById('ambient-nav-icon');
-        const navLabel = document.getElementById('ambient-nav-label');
-        const floatIcon = document.getElementById('ambient-float-icon');
-        const floatText = document.getElementById('ambient-float-text');
-        const studioBtn = document.getElementById('btn-studio-sound');
-
-        if (navIcon) navIcon.textContent = isRockPlaying ? '🔊' : '🔇';
-        if (navLabel) navLabel.textContent = isRockPlaying ? 'Som Rock: ON' : 'Som Rock: OFF';
-        if (floatIcon) floatIcon.textContent = isRockPlaying ? '🎸' : '🔇';
-        if (floatText) floatText.textContent = isRockPlaying ? 'Rock ON' : 'Rock OFF';
-        if (studioBtn) {
-          studioBtn.textContent = isRockPlaying ? '⏸️ Pausar Guitarra Rock' : '🔊 Tocar Riff Rock';
-        }
-      };
-
-      const ensureRockLoopRunning = () => {
-        if (rockLoopTimer) return;
-        rockLoopTimer = window.setInterval(() => {
-          triggerRockStep(stepIndex % 16);
-          stepIndex++;
-        }, 125);
-      };
-
-      const setRockPlaying = (shouldPlay, fromUserToggle = false) => {
-        ensureAudioEngine();
-        isRockPlaying = shouldPlay;
-        if (fromUserToggle) {
-          userExplicitlyMuted = !shouldPlay;
-        }
-        if (rockBusGain && audioCtx) {
-          rockBusGain.gain.setTargetAtTime(isRockPlaying ? 1 : 0, audioCtx.currentTime, 0.02);
-        }
-        if (isRockPlaying) {
-          ensureRockLoopRunning();
-          if (audioCtx && audioCtx.state === 'running') {
-            triggerRockStep(stepIndex % 16);
-            stepIndex++;
-          }
-        }
-        updateAmbientButtonsUI();
-      };
-
-      const toggleAmbientMusic = (e) => {
-        if (e) e.stopPropagation();
-        setRockPlaying(!isRockPlaying, true);
-      };
-
-      setRockPlaying(true, false);
-      const unlockAudioOnGesture = () => {
-        if (userExplicitlyMuted) return;
-        ensureAudioEngine();
-        if (audioCtx && audioCtx.state === 'running') {
-          window.removeEventListener('pointerdown', unlockAudioOnGesture);
-          window.removeEventListener('touchstart', unlockAudioOnGesture);
-          window.removeEventListener('keydown', unlockAudioOnGesture);
-        }
-      };
-      window.addEventListener('pointerdown', unlockAudioOnGesture);
-      window.addEventListener('touchstart', unlockAudioOnGesture);
-      window.addEventListener('keydown', unlockAudioOnGesture);
-
-      ['btn-ambient-toggle-nav', 'btn-ambient-toggle-float', 'btn-studio-sound'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('click', toggleAmbientMusic);
-        }
-      });
-
-      const volumeSlider = document.getElementById('ambient-volume-slider');
-      if (volumeSlider) {
-        volumeSlider.addEventListener('input', (e) => {
-          ensureAudioEngine();
-          const val = Number(e.target.value) / 100;
-          if (masterGain && audioCtx) {
-            masterGain.gain.setTargetAtTime(val * 0.55, audioCtx.currentTime, 0.02);
-          }
-        });
-      }
-
-      // =========================================================
-      // VISUALIZADOR DE ONDAS EM TEMPO REAL NO ESTÚDIO
+      // VISUALIZADOR DE ONDAS NO ESTÚDIO
       // =========================================================
       const canvas = document.getElementById('studio-visualizer-canvas');
       if (canvas) {
@@ -1503,14 +1225,12 @@
             const bars = 44;
             const gap = 4;
             const barWidth = Math.max(3, (w - gap * (bars - 1)) / bars);
-            const speed = isRockPlaying ? 0.14 : 0.045;
-            const ampScale = isRockPlaying ? 0.88 : 0.42;
-            phase += speed;
+            phase += 0.08;
 
             for (let i = 0; i < bars; i++) {
               const waveA = Math.sin(phase + i * 0.34);
               const waveB = Math.cos(phase * 1.4 - i * 0.21);
-              const normalized = Math.max(0.12, ((waveA + waveB + 2) / 4) * ampScale);
+              const normalized = Math.max(0.14, ((waveA + waveB + 2) / 4) * 0.78);
               const barH = normalized * (h * 0.82);
               const x = i * (barWidth + gap);
               const y = (h - barH) / 2;
@@ -1549,15 +1269,184 @@
             syncToggleBtn.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-neon-amber border border-amber-500/40 font-extrabold cursor-pointer transition-all';
             if (kModeLabelEl) kModeLabelEl.textContent = '⋮⋮ 🎤 Visor (Sequência)';
           }
-          playUiSfx('tone');
         });
       }
 
       // =========================================================
-      // TRANSPOSIÇÃO DE TOM INTERATIVA NA DEMONSTRAÇÃO (-½ / +½)
+      // DICIONÁRIO INTERATIVO DE ACORDES (HOVER / TOQUE NA CIFRA)
       // =========================================================
       const NOTES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
       let currentSemitone = 0;
+
+      const CHORD_SHAPES = {
+        'C':    { frets: ['x', 3, 2, 0, 1, 0], notes: ['C', 'E', 'G'] },
+        'C9':   { frets: ['x', 3, 2, 0, 3, 3], notes: ['C', 'E', 'G', 'D'] },
+        'C#':   { frets: ['x', 4, 6, 6, 6, 4], notes: ['C#', 'F', 'G#'] },
+        'D':    { frets: ['x', 'x', 0, 2, 3, 2], notes: ['D', 'F#', 'A'] },
+        'D/F#': { frets: [2, 0, 0, 2, 3, 2], notes: ['D', 'F#', 'A'] },
+        'D7':   { frets: ['x', 'x', 0, 2, 1, 2], notes: ['D', 'F#', 'A', 'C'] },
+        'D#':   { frets: ['x', 6, 8, 8, 8, 6], notes: ['D#', 'G', 'A#'] },
+        'E':    { frets: [0, 2, 2, 1, 0, 0], notes: ['E', 'G#', 'B'] },
+        'Em':   { frets: [0, 2, 2, 0, 0, 0], notes: ['E', 'G', 'B'] },
+        'Em7':  { frets: [0, 2, 2, 0, 3, 0], notes: ['E', 'G', 'B', 'D'] },
+        'F':    { frets: [1, 3, 3, 2, 1, 1], notes: ['F', 'A', 'C'] },
+        'F#':   { frets: [2, 4, 4, 3, 2, 2], notes: ['F#', 'A#', 'C#'] },
+        'F#m7': { frets: [2, 4, 2, 2, 2, 2], notes: ['F#', 'A', 'C#', 'E'] },
+        'G':    { frets: [3, 2, 0, 0, 3, 3], notes: ['G', 'B', 'D'] },
+        'G#':   { frets: [4, 6, 6, 5, 4, 4], notes: ['G#', 'C', 'D#'] },
+        'A':    { frets: ['x', 0, 2, 2, 2, 0], notes: ['A', 'C#', 'E'] },
+        'Am':   { frets: ['x', 0, 2, 2, 1, 0], notes: ['A', 'C', 'E'] },
+        'Am7':  { frets: ['x', 0, 2, 0, 1, 0], notes: ['A', 'C', 'E', 'G'] },
+        'A#':   { frets: ['x', 1, 3, 3, 3, 1], notes: ['A#', 'D', 'F'] },
+        'B':    { frets: ['x', 2, 4, 4, 4, 2], notes: ['B', 'D#', 'F#'] },
+        'Bm7':  { frets: ['x', 2, 4, 2, 3, 2], notes: ['B', 'D', 'F#', 'A'] }
+      };
+
+      const getChordData = (chordToken) => {
+        if (CHORD_SHAPES[chordToken]) return CHORD_SHAPES[chordToken];
+        const match = chordToken.match(/^([A-G]#?)(m7|maj7|m|7|9|4|sus4|add9)?/);
+        if (!match) return CHORD_SHAPES['G'];
+        const root = match[1];
+        const suffix = match[2] || '';
+        const rootIdx = NOTES_SHARP.indexOf(root);
+        const isMinor = suffix.startsWith('m') && !suffix.startsWith('maj');
+        const has7 = suffix.includes('7') || suffix.includes('9');
+        const intervals = isMinor ? (has7 ? [0, 3, 7, 10] : [0, 3, 7]) : (has7 ? [0, 4, 7, 10] : [0, 4, 7]);
+        const notes = intervals.map((iv) => NOTES_SHARP[(rootIdx + iv) % 12]);
+        const baseFret = Math.max(1, (rootIdx % 7) + 1);
+        const frets = isMinor
+          ? ['x', baseFret, baseFret + 2, baseFret + 2, baseFret + 1, baseFret]
+          : ['x', baseFret, baseFret + 2, baseFret + 2, baseFret + 2, baseFret];
+        return { frets, notes };
+      };
+
+      const renderGuitarSvg = (frets) => {
+        const numericFrets = frets.filter((f) => typeof f === 'number' && f > 0);
+        const minFret = numericFrets.length ? Math.min(...numericFrets) : 1;
+        const startFret = minFret > 3 ? minFret : 1;
+
+        let svg = `<svg viewBox="0 0 110 118" class="w-24 h-28">`;
+        if (startFret > 1) {
+          svg += `<text x="6" y="34" fill="#00e5ff" font-size="10" font-weight="800" font-family="monospace">${startFret}ª</text>`;
+        }
+        svg += `<rect x="20" y="18" width="75" height="${startFret === 1 ? 4 : 2}" fill="#e2e8f0" rx="1"/>`;
+        for (let r = 1; r <= 4; r++) {
+          const y = 18 + r * 21;
+          svg += `<line x1="20" y1="${y}" x2="95" y2="${y}" stroke="#334155" stroke-width="1.5"/>`;
+        }
+        for (let s = 0; s < 6; s++) {
+          const x = 20 + s * 15;
+          svg += `<line x1="${x}" y1="18" x2="${x}" y2="102" stroke="#64748b" stroke-width="${s < 3 ? 1.8 : 1.2}"/>`;
+          const val = frets[s];
+          if (val === 'x') {
+            svg += `<text x="${x}" y="12" text-anchor="middle" fill="#f87171" font-size="10" font-weight="800">×</text>`;
+          } else if (val === 0) {
+            svg += `<circle cx="${x}" cy="9" r="3.5" fill="none" stroke="#10b981" stroke-width="1.6"/>`;
+          } else if (typeof val === 'number') {
+            const relFret = val - startFret + 1;
+            if (relFret >= 1 && relFret <= 4) {
+              const cy = 18 + (relFret - 0.5) * 21;
+              svg += `<circle cx="${x}" cy="${cy}" r="6.5" fill="#ff9f1c"/>`;
+              svg += `<text x="${x}" y="${cy + 3.5}" text-anchor="middle" fill="#050811" font-size="9" font-weight="900">${val}</text>`;
+            }
+          }
+        }
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const renderPianoSvg = (activeNotes) => {
+        const whiteKeys = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+        const blackKeys = [
+          { note: 'C#', x: 13 },
+          { note: 'D#', x: 31 },
+          { note: 'F#', x: 67 },
+          { note: 'G#', x: 85 },
+          { note: 'A#', x: 103 }
+        ];
+        let svg = `<svg viewBox="0 0 130 74" class="w-28 h-16">`;
+        whiteKeys.forEach((note, idx) => {
+          const x = 2 + idx * 18;
+          const isActive = activeNotes.includes(note);
+          const isRoot = activeNotes[0] === note;
+          const fill = isRoot ? '#ff9f1c' : isActive ? '#00e5ff' : '#f8fafc';
+          svg += `<rect x="${x}" y="2" width="16.5" height="68" rx="2.5" fill="${fill}" stroke="#1e293b" stroke-width="1.2"/>`;
+          if (isActive) {
+            svg += `<text x="${x + 8.2}" y="62" text-anchor="middle" fill="#050811" font-size="8.5" font-weight="900">${note}</text>`;
+          }
+        });
+        blackKeys.forEach(({ note, x }) => {
+          const isActive = activeNotes.includes(note);
+          const isRoot = activeNotes[0] === note;
+          const fill = isRoot ? '#ff9f1c' : isActive ? '#00e5ff' : '#0f172a';
+          svg += `<rect x="${x}" y="2" width="11" height="42" rx="2" fill="${fill}" stroke="#020617" stroke-width="1"/>`;
+        });
+        svg += `</svg>`;
+        return svg;
+      };
+
+      const chordPopover = document.getElementById('chord-dictionary-popover');
+      const popChordName = document.getElementById('popover-chord-name');
+      const popChordNotes = document.getElementById('popover-chord-notes');
+      const popGuitarSvg = document.getElementById('popover-guitar-svg');
+      const popPianoSvg = document.getElementById('popover-piano-svg');
+
+      const showChordPopover = (chordToken, targetEl) => {
+        if (!chordPopover || !targetEl) return;
+        const data = getChordData(chordToken);
+        if (popChordName) popChordName.textContent = chordToken;
+        if (popChordNotes) popChordNotes.textContent = `Notas: ${data.notes.join(' • ')}`;
+        if (popGuitarSvg) popGuitarSvg.innerHTML = renderGuitarSvg(data.frets);
+        if (popPianoSvg) popPianoSvg.innerHTML = renderPianoSvg(data.notes);
+
+        chordPopover.classList.remove('hidden');
+        const rect = targetEl.getBoundingClientRect();
+        const popW = chordPopover.offsetWidth || 310;
+        const popH = chordPopover.offsetHeight || 175;
+        let left = rect.left + rect.width / 2 - popW / 2;
+        left = Math.max(12, Math.min(window.innerWidth - popW - 12, left));
+        let top = rect.top - popH - 10;
+        if (top < 12) {
+          top = rect.bottom + 10;
+        }
+        chordPopover.style.left = `${left}px`;
+        chordPopover.style.top = `${top}px`;
+      };
+
+      const hideChordPopover = () => {
+        if (chordPopover) {
+          chordPopover.classList.add('hidden');
+        }
+      };
+
+      const renderInteractiveChordLine = (el, lineText) => {
+        el.innerHTML = '';
+        const parts = lineText.split(/(\b[A-G]#?(?:m7|maj7|m|7|9|4|sus4|add9)?(?:\/[A-G]#?)?\b)/g);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^[A-G]#?(?:m7|maj7|m|7|9|4|sus4|add9)?(?:\/[A-G]#?)?$/.test(part)) {
+            const span = document.createElement('span');
+            span.textContent = part;
+            span.className = 'inline-block px-1 -mx-0.5 rounded cursor-pointer hover:bg-neon-amber/25 hover:text-white underline decoration-dotted decoration-neon-amber/60 transition-colors';
+            span.setAttribute('title', `Ver acorde ${part} no violão e teclado`);
+            span.addEventListener('mouseenter', () => showChordPopover(part, span));
+            span.addEventListener('mouseleave', hideChordPopover);
+            span.addEventListener('click', (e) => {
+              e.stopPropagation();
+              showChordPopover(part, span);
+            });
+            el.appendChild(span);
+          } else {
+            el.appendChild(document.createTextNode(part));
+          }
+        });
+      };
+
+      document.addEventListener('click', (e) => {
+        if (chordPopover && !chordPopover.contains(e.target)) {
+          hideChordPopover();
+        }
+      });
 
       const transposeLine = (line, shift) => {
         if (!shift) return line;
@@ -1583,13 +1472,12 @@
         }
         document.querySelectorAll('[data-chord-base]').forEach((el) => {
           const base = el.getAttribute('data-chord-base') || '';
-          el.textContent = transposeLine(base, currentSemitone);
+          const transposed = transposeLine(base, currentSemitone);
+          renderInteractiveChordLine(el, transposed);
         });
-        const karaokeChords = document.getElementById('demo-karaoke-chords');
-        if (karaokeChords) {
-          karaokeChords.textContent = transposeLine('Em7          C9           G            D/F#', currentSemitone);
-        }
       };
+
+      updateTransposedChords();
 
       const toneDownBtn = document.getElementById('btn-demo-tone-down');
       const toneUpBtn = document.getElementById('btn-demo-tone-up');
@@ -1597,14 +1485,12 @@
         toneDownBtn.addEventListener('click', () => {
           currentSemitone = Math.max(-6, currentSemitone - 1);
           updateTransposedChords();
-          playUiSfx('tone');
         });
       }
       if (toneUpBtn) {
         toneUpBtn.addEventListener('click', () => {
           currentSemitone = Math.min(6, currentSemitone + 1);
           updateTransposedChords();
-          playUiSfx('tone');
         });
       }
 
@@ -1684,26 +1570,12 @@
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-theme-demo') || 'cyber';
           setDemoTheme(key);
-          playUiSfx('tone');
         });
       });
 
-      document.querySelectorAll('a[href^="#"], button').forEach((el) => {
-        if (
-          el.id === 'btn-ambient-toggle-nav' ||
-          el.id === 'btn-ambient-toggle-float' ||
-          el.id === 'btn-studio-sound'
-        ) {
-          return;
-        }
-        el.addEventListener('click', (e) => {
-          playUiSfx('click');
-          if (e.clientX && e.clientY) {
-            spawnMusicNote(e.clientX, e.clientY);
-          }
-        });
-      });
-
+      // =========================================================
+      // COPIAR CUPOM BLACK FRIDAY
+      // =========================================================
       const copyTextToClipboard = (text) => {
         let copied = false;
         try {
@@ -1728,7 +1600,6 @@
         if (!btn || !couponFeedbackEl) return;
         const code = btn.getAttribute('data-coupon') || 'CIFRABLACK';
         const copied = copyTextToClipboard(code);
-        playUiSfx('success');
         couponFeedbackEl.textContent = copied
           ? `Cupom ${code} copiado! Aplique no checkout do PRO Mensal para ganhar 50% OFF no 1º mês (depois R$ 9,90/mês).`
           : `Use o cupom ${code} no checkout do PRO Mensal para ganhar 50% OFF no 1º mês (depois R$ 9,90/mês).`;
@@ -1738,6 +1609,37 @@
       if (couponBtn) {
         couponBtn.addEventListener('click', () => handleCopyCoupon(couponBtn));
       }
+
+      // =========================================================
+      // ACCORDION INTERATIVO DE PERGUNTAS FREQUENTES (FAQ)
+      // =========================================================
+      const faqTriggers = document.querySelectorAll('.faq-trigger');
+      faqTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item ? item.querySelector('.faq-content') : null;
+          const icon = trigger.querySelector('.faq-icon');
+          if (!content) return;
+
+          const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+          faqTriggers.forEach((otherTrigger) => {
+            if (otherTrigger === trigger) return;
+            otherTrigger.setAttribute('aria-expanded', 'false');
+            const otherItem = otherTrigger.closest('.faq-item');
+            const otherContent = otherItem ? otherItem.querySelector('.faq-content') : null;
+            const otherIcon = otherTrigger.querySelector('.faq-icon');
+            if (otherContent) otherContent.classList.add('hidden');
+            if (otherIcon) otherIcon.classList.remove('rotate-180');
+          });
+
+          trigger.setAttribute('aria-expanded', String(!isExpanded));
+          content.classList.toggle('hidden', isExpanded);
+          if (icon) {
+            icon.classList.toggle('rotate-180', !isExpanded);
+          }
+        });
+      });
     })();
   </script>
 </body>
